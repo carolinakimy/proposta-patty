@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Proposta — Patty Magalhães × Carolina Akimy</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+ --bg: #FAF7F4;
+ --panel: #F3EEE8;
+ --border: #E5DDD4;
+ --muted: #B0A090;
+ --soft: #7A6A5A;
+ --white: #1A140E;
+ --rose: #C4607A;
+ --gold: #A87840;
+ --glow-r: rgba(196,96,122,0.12);
+ --glow-g: rgba(168,120,64,0.12);
+ --glow-rb: rgba(196,96,122,0.06);
+ --glow-gb: rgba(168,120,64,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+ background: var(--bg);
+ color: var(--white);
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: 17px;
+ font-weight: 400;
+ overflow-x: hidden;
+ -webkit-font-smoothing: antialiased;
+}
+
+/* ────────────────────────────────────────
+ GLOW UTILITÁRIOS
+──────────────────────────────────────── */
+.glow-rose { text-shadow: 0 0 20px rgba(196,96,122,0.35); }
+.glow-gold { text-shadow: 0 0 20px rgba(168,120,64,0.35); }
+.glow-white { text-shadow: 0 0 20px rgba(245,242,238,0.4); }
+
+.glow-box-rose { box-shadow: 0 0 40px rgba(196,96,122,0.08), 0 0 80px rgba(196,96,122,0.04); }
+.glow-box-gold { box-shadow: 0 0 40px rgba(168,120,64,0.08), 0 0 80px rgba(168,120,64,0.04); }
+
+.label {
+ font-family: 'Space Mono', monospace;
+ font-size: 0.58rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--muted);
+}
+
+/* ────────────────────────────────────────
+ CAPA
+──────────────────────────────────────── */
+.cover {
+ min-height: 100vh;
+ display: grid;
+ grid-template-rows: auto 1fr auto;
+ padding: 3rem 5rem;
+ border-bottom: 1px solid var(--border);
+ position: relative;
+ overflow: hidden;
+}
+
+/* glow ambiente na capa */
+.cover::before {
+ content: '';
+ position: absolute;
+ top: 20%;
+ left: 50%;
+ transform: translateX(-50%);
+ width: 900px; height: 600px;
+ background: radial-gradient(ellipse, rgba(196,96,122,0.05) 0%, transparent 70%);
+ pointer-events: none;
+}
+.cover::after {
+ content: '';
+ position: absolute;
+ bottom: 10%;
+ right: -100px;
+ width: 600px; height: 600px;
+ background: radial-gradient(ellipse, rgba(168,120,64,0.04) 0%, transparent 70%);
+ pointer-events: none;
+}
+
+.cover-bg-letter {
+ position: absolute;
+ right: -60px;
+ bottom: -80px;
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: 42vw;
+ font-weight: 700;
+ background: linear-gradient(135deg, rgba(196,96,122,0.05), rgba(212,169,106,0.02));
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+ line-height: 1;
+ pointer-events: none;
+ user-select: none;
+ letter-spacing: -0.05em;
+}
+
+.cover-top {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding-bottom: 2rem;
+ border-bottom: 1px solid var(--border);
+ position: relative;
+ z-index: 2;
+}
+
+.cover-badge {
+ display: flex;
+ align-items: center;
+ gap: 0.9rem;
+}
+
+.badge-dot {
+ width: 7px; height: 7px;
+ border-radius: 50%;
+ background: var(--rose);
+ box-shadow: 0 0 8px rgba(196,96,122,0.5), 0 0 16px rgba(196,96,122,0.2);
+}
+
+.cover-meta { display: flex; gap: 3rem; }
+.cover-meta-item { text-align: right; }
+.cover-meta-item .lbl { font-family: 'Space Mono', monospace; font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.cover-meta-item .val { font-size: 0.78rem; color: var(--soft); }
+
+.cover-center {
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ padding: 5rem 0 3rem;
+ position: relative;
+ z-index: 2;
+}
+
+.cover-eyebrow {
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ margin-bottom: 3rem;
+}
+
+.cover-eyebrow-line {
+ width: 36px; height: 1px;
+ background: linear-gradient(90deg, var(--rose), var(--gold));
+ box-shadow: 0 0 6px rgba(196,96,122,0.3);
+}
+
+.cover-h1 {
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: clamp(3.5rem, 7vw, 7rem);
+ font-weight: 700;
+ line-height: 0.92;
+ letter-spacing: -0.03em;
+ text-transform: uppercase;
+ margin-bottom: 1rem;
+}
+
+.cover-h1 .line-white { color: var(--white); }
+.cover-h1 .line-rose { color: var(--rose); text-shadow: 0 0 20px rgba(196,96,122,0.3); }
+.cover-h1 .line-it {
+ font-family: 'DM Serif Display', serif;
+ font-style: italic;
+ font-weight: 400;
+ text-transform: none;
+ color: var(--gold);
+ font-size: 1.05em;
+ letter-spacing: -0.02em;
+ text-shadow: 0 0 20px rgba(168,120,64,0.3);
+}
+.cover-h1 .line-dim { color: var(--muted); }
+
+.cover-descriptor {
+ display: flex;
+ gap: 2px;
+ margin-top: 3rem;
+ flex-wrap: wrap;
+}
+
+.dtag {
+ font-family: 'Space Mono', monospace;
+ font-size: 0.6rem;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--rose);
+ border: 1px solid rgba(196,96,122,0.2);
+ padding: 0.5rem 1rem;
+ background: rgba(196,96,122,0.05);
+ box-shadow: 0 0 16px rgba(196,96,122,0.04);
+ transition: box-shadow 0.3s;
+}
+.dtag:hover { box-shadow: 0 0 24px rgba(196,96,122,0.2); }
+
+.cover-bottom {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ padding-top: 2rem;
+ border-top: 1px solid var(--border);
+ position: relative;
+ z-index: 2;
+}
+
+.cover-sig-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; letter-spacing: -0.01em; }
+.cover-sig-role { font-size: 0.7rem; color: var(--muted); }
+.cover-pg { font-family: 'Space Mono', monospace; font-size: 0.58rem; color: var(--muted); letter-spacing: 0.1em; }
+
+/* ────────────────────────────────────────
+ SEÇÕES BASE
+──────────────────────────────────────── */
+.section {
+ padding: 6rem 5rem;
+ border-bottom: 1px solid var(--border);
+ position: relative;
+ overflow: hidden;
+}
+
+.section-glow-r {
+ position: absolute;
+ top: 0; left: -200px;
+ width: 600px; height: 400px;
+ background: radial-gradient(ellipse, rgba(196,96,122,0.04) 0%, transparent 70%);
+ pointer-events: none;
+}
+
+.section-glow-g {
+ position: absolute;
+ bottom: 0; right: -200px;
+ width: 600px; height: 400px;
+ background: radial-gradient(ellipse, rgba(168,120,64,0.04) 0%, transparent 70%);
+ pointer-events: none;
+}
+
+.section-header {
+ display: flex;
+ align-items: baseline;
+ gap: 1.5rem;
+ margin-bottom: 3.5rem;
+ position: relative;
+ z-index: 2;
+}
+
+.section-num { font-family: 'Space Mono', monospace; font-size: 0.58rem; color: var(--muted); flex-shrink: 0; }
+
+.section-title {
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: clamp(2rem, 4vw, 3.5rem);
+ font-weight: 700;
+ letter-spacing: -0.025em;
+ line-height: 1.0;
+ color: var(--white);
+ text-transform: uppercase;
+}
+
+.section-title .it {
+ font-family: 'DM Serif Display', serif;
+ font-weight: 400;
+ font-style: italic;
+ text-transform: none;
+ color: var(--rose);
+ letter-spacing: -0.01em;
+ font-size: 1.05em;
+ text-shadow: 0 0 16px rgba(196,96,122,0.3);
+}
+
+.body-p {
+ font-size: 1rem;
+ line-height: 1.9;
+ color: #6A5A4A;
+ max-width: 680px;
+ margin-bottom: 1.2rem;
+ position: relative;
+ z-index: 2;
+}
+.body-p strong { color: var(--white); font-weight: 600; }
+
+/* ────────────────────────────────────────
+ DUAS MARCAS
+──────────────────────────────────────── */
+.brands-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 1px;
+ background: var(--border);
+ margin-top: 4rem;
+ position: relative;
+ z-index: 2;
+}
+
+.brand-card {
+ background: var(--panel);
+ padding: 3.5rem;
+ position: relative;
+ overflow: hidden;
+ transition: box-shadow 0.4s;
+}
+
+.brand-card.patty-card::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: radial-gradient(ellipse at 80% 20%, rgba(196,96,122,0.06) 0%, transparent 60%);
+ pointer-events: none;
+}
+
+.brand-card.tricia-card::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: radial-gradient(ellipse at 20% 80%, rgba(168,120,64,0.06) 0%, transparent 60%);
+ pointer-events: none;
+}
+
+.brand-card:hover { box-shadow: 0 0 60px rgba(196,96,122,0.06); }
+
+.brand-deco {
+ position: absolute;
+ top: -30px; right: -20px;
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: 13rem;
+ font-weight: 700;
+ color: rgba(0,0,0,0.03);
+ line-height: 1;
+ pointer-events: none;
+ user-select: none;
+ letter-spacing: -0.05em;
+}
+
+.brand-top {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ margin-bottom: 2rem;
+ position: relative;
+ z-index: 2;
+}
+
+.brand-name {
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: 2rem;
+ font-weight: 700;
+ letter-spacing: -0.025em;
+ color: var(--white);
+ line-height: 1;
+ text-shadow: 0 0 30px rgba(196,96,122,0.2);
+}
+
+.brand-type {
+ font-family: 'Space Mono', monospace;
+ font-size: 0.52rem;
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ color: var(--rose);
+ border: 1px solid rgba(196,96,122,0.2);
+ padding: 0.35rem 0.8rem;
+ flex-shrink: 0;
+ margin-top: 0.3rem;
+ background: rgba(196,96,122,0.05);
+ box-shadow: 0 0 12px rgba(196,96,122,0.06);
+}
+
+.brand-desc {
+ font-size: 0.92rem;
+ line-height: 1.8;
+ color: #6A5A4A;
+ margin-bottom: 2rem;
+ position: relative;
+ z-index: 2;
+}
+
+.brand-deliverables {
+ list-style: none;
+ position: relative;
+ z-index: 2;
+ margin-bottom: 2.5rem;
+}
+
+.brand-deliverables li {
+ font-size: 0.95rem;
+ color: #3A2A1E;
+ padding: 0.7rem 0;
+ border-bottom: 1px solid rgba(0,0,0,0.06);
+ display: flex;
+ gap: 1rem;
+ align-items: flex-start;
+ line-height: 1.45;
+ transition: color 0.2s;
+}
+.brand-deliverables li:hover { color: var(--white); }
+.brand-deliverables li:last-child { border-bottom: none; }
+
+.brand-deliverables li .idx {
+ font-family: 'Space Mono', monospace;
+ font-size: 0.52rem;
+ color: var(--rose);
+ flex-shrink: 0;
+ margin-top: 2px;
+ text-shadow: 0 0 6px rgba(196,96,122,0.3);
+}
+
+.brand-footer {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding-top: 1.5rem;
+ border-top: 1px solid rgba(255,255,255,0.05);
+ position: relative;
+ z-index: 2;
+}
+
+.brand-ref-label { font-family: 'Space Mono', monospace; font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+.brand-ref-val {
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: 0.9rem;
+ font-weight: 600;
+ color: var(--gold);
+ text-shadow: 0 0 10px rgba(168,120,64,0.25);
+}
+
+/* ────────────────────────────────────────
+ FASES
+──────────────────────────────────────── */
+.fases { margin-top: 4rem; display: flex; flex-direction: column; gap: 1px; position: relative; z-index: 2; }
+
+.fase {
+ background: var(--panel);
+ border: 1px solid var(--border);
+ display: grid;
+ grid-template-columns: 220px 1fr;
+ transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.fase:hover {
+ border-color: rgba(196,96,122,0.18);
+ box-shadow: 0 0 40px rgba(196,96,122,0.05);
+}
+
+.fase-left {
+ padding: 2.5rem;
+ border-right: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+}
+
+.fase-num {
+ font-family: 'Space Mono', monospace;
+ font-size: 3.5rem;
+ font-weight: 700;
+ background: linear-gradient(135deg, rgba(196,96,122,0.22), rgba(212,169,106,0.1));
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+ line-height: 1;
+ margin-bottom: 1.5rem;
+}
+
+.fase-titulo {
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: 0.92rem;
+ font-weight: 600;
+ color: var(--white);
+ letter-spacing: -0.01em;
+ line-height: 1.2;
+ margin-bottom: 0.4rem;
+ text-shadow: none;
+}
+
+.fase-periodo {
+ font-family: 'Space Mono', monospace;
+ font-size: 0.52rem;
+ letter-spacing: 0.12em;
+ color: var(--muted);
+ text-transform: uppercase;
+}
+
+.fase-body {
+ padding: 2.5rem;
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 0 2rem;
+ align-content: start;
+}
+
+.fase-item {
+ font-size: 0.82rem;
+ color: #6A5A4A;
+ padding: 0.5rem 0;
+ border-bottom: 1px solid rgba(255,255,255,0.03);
+ display: flex;
+ gap: 0.7rem;
+ align-items: flex-start;
+ line-height: 1.5;
+}
+.fase-item::before {
+ content: '→';
+ color: var(--rose);
+ font-size: 0.62rem;
+ flex-shrink: 0;
+ margin-top: 1px;
+ text-shadow: 0 0 6px rgba(196,96,122,0.3);
+}
+
+.fase-price-col {
+ padding: 2.5rem;
+ border-left: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: flex-end;
+ background: rgba(196,96,122,0.03);
+}
+
+.fase-price-lbl { font-family: 'Space Mono', monospace; font-size: 0.48rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; text-align: right; }
+
+.fase-price {
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: 1.7rem;
+ font-weight: 700;
+ color: var(--gold);
+ letter-spacing: -0.02em;
+ line-height: 1;
+ text-align: right;
+ text-shadow: 0 0 14px rgba(168,120,64,0.3);
+}
+
+.fase-price-unit { font-family: 'Space Mono', monospace; font-size: 0.48rem; color: var(--muted); margin-top: 0.4rem; text-align: right; letter-spacing: 0.08em; }
+
+/* ────────────────────────────────────────
+ TABELA
+──────────────────────────────────────── */
+.price-table-wrap { margin-top: 3.5rem; position: relative; z-index: 2; }
+
+table { width: 100%; border-collapse: collapse; }
+
+thead tr { border-bottom: 1px solid rgba(196,96,122,0.25); }
+thead th {
+ font-family: 'Space Mono', monospace;
+ font-size: 0.52rem;
+ letter-spacing: 0.18em;
+ text-transform: uppercase;
+ color: var(--rose);
+ text-align: left;
+ padding: 0 2rem 1rem 0;
+ font-weight: 400;
+ text-shadow: 0 0 8px rgba(196,96,122,0.25);
+}
+thead th:last-child { text-align: right; padding-right: 0; }
+
+tbody tr { border-bottom: 1px solid rgba(255,255,255,0.03); transition: background 0.15s; }
+tbody tr:hover { background: rgba(232,160,176,0.025); }
+tbody tr.cat-row { border-bottom: none; }
+tbody tr.cat-row:hover { background: transparent; }
+
+tbody td { padding: 0.95rem 2rem 0.95rem 0; font-size: 0.83rem; color: #6A5A4A; vertical-align: top; line-height: 1.5; }
+
+tbody td.cat {
+ font-family: 'Space Mono', monospace;
+ font-size: 0.5rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: rgba(232,160,176,0.4);
+ padding-top: 2.5rem;
+ padding-bottom: 0.4rem;
+ border-bottom: none;
+}
+
+tbody td.entrega { font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: var(--white); font-size: 0.95rem; }
+tbody td.detalhe { color: #5A4030; font-size: 0.9rem; }
+
+tbody td.preco {
+ text-align: right;
+ font-family: 'Space Grotesk', sans-serif;
+ font-weight: 700;
+ font-size: 0.88rem;
+ color: var(--gold);
+ padding-right: 0;
+ white-space: nowrap;
+ text-shadow: 0 0 8px rgba(168,120,64,0.25);
+}
+
+/* ────────────────────────────────────────
+ INVESTIMENTO
+──────────────────────────────────────── */
+.inv-section {
+ background: var(--panel);
+ position: relative;
+ overflow: hidden;
+}
+
+.inv-section::before {
+ content: '';
+ position: absolute;
+ top: -100px; left: -100px;
+ width: 700px; height: 700px;
+ background: radial-gradient(ellipse, rgba(196,96,122,0.05) 0%, transparent 60%);
+ pointer-events: none;
+}
+
+.inv-section::after {
+ content: '';
+ position: absolute;
+ bottom: -100px; right: -100px;
+ width: 600px; height: 600px;
+ background: radial-gradient(ellipse, rgba(168,120,64,0.05) 0%, transparent 60%);
+ pointer-events: none;
+}
+
+.inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; position: relative; z-index: 2; }
+
+.inv-p { font-size: 1rem; line-height: 1.9; color: #6A5A4A; margin-bottom: 1.1rem; }
+.inv-p strong { color: var(--white); font-weight: 600; }
+
+.inv-highlight {
+ margin-top: 2.5rem;
+ padding: 2rem 2.5rem;
+ border: 1px solid rgba(168,120,64,0.22);
+ background: rgba(168,120,64,0.05);
+ box-shadow: 0 0 40px rgba(168,120,64,0.06), inset 0 0 40px rgba(168,120,64,0.04);
+}
+
+.inv-highlight-lbl { font-family: 'Space Mono', monospace; font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+
+.inv-highlight-val {
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: 2.2rem;
+ font-weight: 700;
+ color: var(--gold);
+ letter-spacing: -0.03em;
+ line-height: 1;
+ margin-bottom: 0.4rem;
+ text-shadow: 0 0 16px rgba(168,120,64,0.35);
+}
+
+.inv-highlight-sub { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; color: var(--muted); }
+
+.inv-obs {
+ margin-top: 2rem;
+ font-family: 'Space Mono', monospace;
+ font-size: 0.6rem;
+ line-height: 2;
+ color: var(--muted);
+ border-top: 1px solid var(--border);
+ padding-top: 1.5rem;
+}
+
+.inv-timeline { display: flex; flex-direction: column; gap: 1px; }
+
+.timeline-row {
+ display: grid;
+ grid-template-columns: 80px 1fr;
+ gap: 0;
+ background: var(--border);
+ transition: background 0.2s;
+}
+.timeline-row:hover { background: rgba(196,96,122,0.04); }
+
+.timeline-row > div { background: var(--bg); }
+.timeline-row:hover > div { background: rgba(196,96,122,0.04); }
+
+.tl-mes { padding: 1.1rem 1.5rem; display: flex; align-items: center; border-right: 1px solid var(--border); }
+.tl-mes span { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+
+.tl-body { padding: 1.1rem 1.5rem; border-right: 1px solid var(--border); }
+.tl-titulo { font-family: 'Space Grotesk', sans-serif; font-size: 0.92rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+.tl-desc { font-size: 0.82rem; color: #5A4030; line-height: 1.4; font-weight: 400; }
+
+.tl-val { padding: 1.1rem 1.5rem; display: flex; align-items: center; min-width: 120px; justify-content: flex-end; }
+.tl-val span { font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--gold); text-shadow: 0 0 10px rgba(168,120,64,0.25); }
+
+/* ────────────────────────────────────────
+ TERMOS
+──────────────────────────────────────── */
+.termos-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 1px;
+ background: var(--border);
+ margin-top: 4rem;
+ position: relative;
+ z-index: 2;
+}
+
+.termo { background: var(--bg); padding: 2rem 2.5rem; transition: background 0.2s; }
+.termo:hover { background: rgba(196,96,122,0.03); }
+
+.termo-t {
+ font-family: 'Space Mono', monospace;
+ font-size: 0.52rem;
+ letter-spacing: 0.18em;
+ text-transform: uppercase;
+ color: var(--rose);
+ margin-bottom: 0.8rem;
+ text-shadow: 0 0 6px rgba(196,96,122,0.25);
+}
+
+.termo-b { font-size: 0.85rem; line-height: 1.85; color: #6A5A4A; }
+.termo-b strong { color: var(--white); font-weight: 500; }
+
+/* ────────────────────────────────────────
+ CLOSING
+──────────────────────────────────────── */
+.closing {
+ padding: 9rem 5rem;
+ position: relative;
+ overflow: hidden;
+ border-bottom: none;
+}
+
+.closing::before {
+ content: '';
+ position: absolute;
+ top: 50%; left: 50%;
+ transform: translate(-50%, -50%);
+ width: 1000px; height: 600px;
+ background: radial-gradient(ellipse, rgba(196,96,122,0.06) 0%, rgba(168,120,64,0.05) 40%, transparent 70%);
+ pointer-events: none;
+}
+
+.closing-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 6rem;
+ align-items: end;
+ position: relative;
+ z-index: 2;
+}
+
+.closing-h {
+ font-family: 'Space Grotesk', sans-serif;
+ font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+ font-weight: 700;
+ letter-spacing: -0.035em;
+ line-height: 0.92;
+ text-transform: uppercase;
+ color: var(--white);
+ margin-bottom: 2rem;
+}
+
+.closing-h .it {
+ font-family: 'DM Serif Display', serif;
+ font-weight: 400;
+ font-style: italic;
+ text-transform: none;
+ color: var(--rose);
+ font-size: 1.05em;
+ letter-spacing: -0.01em;
+ text-shadow: 0 0 20px rgba(196,96,122,0.3);
+}
+
+.closing-p { font-size: 0.95rem; line-height: 1.9; color: #6A5A4A; max-width: 400px; }
+.closing-p strong { color: var(--white); font-weight: 500; }
+
+.closing-contacts { display: flex; flex-direction: column; gap: 2px; }
+
+.contact-row {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 1.4rem 2rem;
+ background: var(--panel);
+ border: 1px solid var(--border);
+ text-decoration: none;
+ transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.contact-row:hover {
+ border-color: rgba(196,96,122,0.25);
+ box-shadow: 0 0 30px rgba(196,96,122,0.06);
+ background: rgba(196,96,122,0.05);
+}
+
+.contact-lbl { font-family: 'Space Mono', monospace; font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+.contact-val { font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--rose); text-shadow: 0 0 8px rgba(196,96,122,0.25); }
+.contact-arrow { font-size: 0.9rem; color: rgba(196,96,122,0.25); }
+
+.closing-footer {
+ margin-top: 5rem;
+ padding-top: 2rem;
+ border-top: 1px solid var(--border);
+ display: flex;
+ justify-content: space-between;
+ position: relative;
+ z-index: 2;
+}
+.closing-footer span { font-family: 'Space Mono', monospace; font-size: 0.5rem; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+
+/* ────────────────────────────────────────
+ RESPONSIVE
+──────────────────────────────────────── */
+@media (max-width: 960px) {
+ .cover, .section, .closing { padding: 4rem 2rem; }
+ .cover-meta { display: none; }
+ .cover-h1 { font-size: 3rem; }
+ .brands-grid, .inv-grid, .closing-grid { grid-template-columns: 1fr; }
+ .fase { grid-template-columns: 1fr; }
+ .fase-body { grid-template-columns: 1fr; }
+ .fase-price-col { border-left: none; border-top: 1px solid var(--border); align-items: flex-start; }
+ .termos-grid { grid-template-columns: 1fr; }
+ .closing-grid { gap: 3rem; }
+}
+</style>
+</head>
+<body>
+<!-- ══════════════════════════════════════
+ CAPA
+══════════════════════════════════════ -->
+<div class="cover">
+<div class="cover-bg-letter">C</div>
+<div class="cover-top">
+<div class="cover-badge">
+<div class="badge-dot"></div>
+<span class="label">Proposta de parceria estratégica · Confidencial</span>
+</div>
+<div class="cover-meta">
+<div class="cover-meta-item"><div class="lbl">Para</div><div class="val">Patty Magalhães</div></div>
+<div class="cover-meta-item"><div class="lbl">Preparada por</div><div class="val">Carolina Akimy</div></div>
+<div class="cover-meta-item"><div class="lbl">Data</div><div class="val">Et.1 2026</div></div>
+</div>
+</div>
+<div class="cover-center">
+<div class="cover-eyebrow">
+<div class="cover-eyebrow-line"></div>
+<span class="label">Identidade visual · Conteúdo · Presença · Estratégia</span>
+</div>
+<h1 class="cover-h1">
+<span class="line-white">Seis meses</span><br/>
+<span class="line-white">para construir</span><br/>
+<span class="line-it">absolutamente</span><br/>
+<span class="line-rose">tudo.</span>
+</h1>
+<div class="cover-descriptor">
+<div class="dtag">Identidade Visual</div>
+<div class="dtag">Sessão de Fotos</div>
+<div class="dtag">Site</div>
+<div class="dtag">Conteúdo</div>
+<div class="dtag">Cobertura de Eventos</div>
+<div class="dtag">Estratégia de Marca</div>
+<div class="dtag">Comunicação</div>
+</div>
+</div>
+<div class="cover-bottom">
+<div>
+<div class="cover-sig-name">Carolina Akimy</div>
+<div class="cover-sig-role">Criação · Direção de Arte · Estratégia de Marca</div>
+</div>
+<span class="cover-pg">01 / 06</span>
+</div>
+</div>
+<!-- ══════════════════════════════════════
+ DUAS MARCAS
+══════════════════════════════════════ -->
+<section class="section">
+<div class="section-glow-r"></div>
+<div class="section-glow-g"></div>
+<div class="section-header">
+<span class="section-num">01</span>
+<h2 class="section-title">Duas marcas.<br/><span class="it">Um processo só.</span></h2>
+</div>
+<p class="body-p">
+ Duas marcas. Um único processo. <strong>Seis meses construindo as duas ao mesmo tempo</strong> — uma curadoria de experiências presenciais e uma marca de moda slow fashion em linho.
+ </p>
+<p class="body-p">
+ Tudo acontece em paralelo: identidade, conteúdo, presença online e presença física nos eventos — para as duas marcas, no mesmo fôlego.
+ </p>
+<div class="brands-grid">
+<div class="brand-card patty-card">
+<div class="brand-deco">PM</div>
+<div style="position:relative;z-index:2;">
+<div class="brand-top">
+<div class="brand-name">Patty<br/>Magalhães</div>
+<div class="brand-type">Curadoria · Experiências</div>
+</div>
+<p class="brand-desc">
+ Encontros presenciais temáticos com intenção e curadoria. Uma marca que precisava comunicar profundidade, presença e raridade — antes mesmo de o cliente chegar ao primeiro evento. Cada detalhe construído para refletir o que acontece dentro das salas.
+ </p>
+<ul class="brand-deliverables">
+<li><span class="idx">01</span> Identidade visual completa — paleta, tipografia, sistema visual</li>
+<li><span class="idx">02</span> Sessão de fotos para todos os materiais</li>
+<li><span class="idx">03</span> Site institucional com calendário de eventos integrado</li>
+<li><span class="idx">04</span> Materiais institucionais e convites para WhatsApp</li>
+<li><span class="idx">05</span> Estratégia de posicionamento e voz de marca</li>
+</ul>
+<div class="brand-footer">
+<div>
+<div class="brand-ref-label">Referência de entrega</div>
+<div class="brand-ref-val">Em construção</div>
+</div>
+</div>
+</div>
+</div>
+<div class="brand-card tricia-card" style="border-left:1px solid var(--border);">
+<div class="brand-deco">TR</div>
+<div style="position:relative;z-index:2;">
+<div class="brand-top">
+<div class="brand-name">TRICIA</div>
+<div class="brand-type">Moda · Slow Fashion</div>
+</div>
+<p class="brand-desc">
+ Marca de roupas em linho com alma consciente. Um universo completamente diferente — mesma dedicação. Construída do silêncio total à presença visual consistente em todos os canais: site, redes, eventos, lookbook. Leveza que se vê antes de tocar no tecido.
+ </p>
+<ul class="brand-deliverables">
+<li><span class="idx">01</span> Identidade visual completa — logo, paleta, tipografia, grid</li>
+<li><span class="idx">02</span> Sessão fotográfica e direção de arte para coleção</li>
+<li><span class="idx">03</span> Site com curadoria de coleção e experiência de compra</li>
+<li><span class="idx">04</span> Lookbook digital e materiais institucionais</li>
+<li><span class="idx">05</span> Estratégia de conteúdo e presença em lançamentos</li>
+</ul>
+<div class="brand-footer">
+<div>
+<div class="brand-ref-label">Natureza do trabalho</div>
+<div class="brand-ref-val">Criação completa do zero</div>
+</div>
+<div style="font-family:'Space Mono',monospace;font-size:0.5rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;text-align:right;">ID Visual + Foto<br/>+ Site + Conteúdo</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════
+ FASES
+══════════════════════════════════════ -->
+<section class="section">
+<div class="section-glow-r"></div>
+<div class="section-header">
+<span class="section-num">02</span>
+<h2 class="section-title">Seis meses.<br/><span class="it">Tudo ao mesmo tempo.</span></h2>
+</div>
+<p class="body-p">
+ As duas marcas crescem juntas, no mesmo processo. <strong>Criação e acompanhamento simultâneos</strong> — identidade visual, conteúdo, presença nos eventos, online e presencial — tudo rodando em paralelo para a Patty Magalhães e para a TRICIA desde o primeiro dia.
+ </p>
+<p class="body-p">
+ Cada mês tem um foco principal, mas nada para. O processo é vivo, contínuo e presente — nas reuniões, nos eventos, nas redes e em cada decisão de marca das duas.
+ </p>
+<div class="fases">
+<div class="fase">
+<div class="fase-left">
+<div class="fase-num">01</div>
+<div>
+<div class="fase-titulo">Fundação &amp; Identidade</div>
+<div class="fase-periodo">Etapa 1 · as duas marcas</div>
+</div>
+</div>
+<div class="fase-body">
+
+
+
+
+
+
+<div class="fase-item">Diagnóstico de posicionamento e voz das duas marcas</div><div class="fase-item">Identidade visual completa — logo, paleta, tipografia, grid</div><div class="fase-item">Manual de identidade simplificado</div><div class="fase-item">Templates base para todos os canais</div><div class="fase-item">Direção de arte e linguagem visual definidas</div><div class="fase-item">Sessão de fotos — base para site e todos os materiais</div><div class="fase-item">Textos institucionais — bio, sobre, páginas do site</div></div>
+</div>
+</div>
+<div class="fase">
+<div class="fase-left">
+<div class="fase-num">02</div>
+<div>
+<div class="fase-titulo">Site &amp; Digital</div>
+<div class="fase-periodo">Etapa 2</div>
+</div>
+</div>
+<div class="fase-body">
+
+
+
+
+
+
+<div class="fase-item">Desenvolvimento dos sites das duas marcas</div><div class="fase-item">Calendário de eventos integrado e atualizável</div><div class="fase-item">Landing pages por evento com CTA WhatsApp</div><div class="fase-item">Páginas por tipo de encontro e coleção</div><div class="fase-item">SEO básico e otimização de performance</div><div class="fase-item">Integração total com identidade visual criada</div></div>
+</div>
+
+<div class="fase">
+<div class="fase-left">
+<div class="fase-num">03</div>
+<div>
+<div class="fase-titulo">Conteúdo &amp; Redes</div>
+<div class="fase-periodo">Etapa 3</div>
+</div>
+</div>
+<div class="fase-body">
+
+
+
+
+
+
+<div class="fase-item">Planejamento editorial mensal das duas marcas</div><div class="fase-item">Sessão de fotos para conteúdo de redes</div><div class="fase-item">Produção e edição de Reels e Stories</div><div class="fase-item">Posts para feed com copywriting</div><div class="fase-item">Gestão de direct e comentários</div><div class="fase-item">Agendamento e publicação completos</div></div>
+</div>
+
+<div class="fase">
+<div class="fase-left">
+<div class="fase-num">04</div>
+<div>
+<div class="fase-titulo">Eventos &amp; Cobertura</div>
+<div class="fase-periodo">Etapa 4</div>
+</div>
+</div>
+<div class="fase-body">
+
+
+
+
+
+
+<div class="fase-item">Presença física nos eventos das duas marcas</div><div class="fase-item">Fotografia documental dos eventos</div><div class="fase-item">Vídeo de cobertura e bastidores editados</div><div class="fase-item">Convites visuais para WhatsApp (imagem + vídeo)</div><div class="fase-item">Materiais físicos — convites e cards para eventos</div><div class="fase-item">Conteúdo pós-evento para feed e Stories</div></div>
+</div>
+
+<div class="fase">
+<div class="fase-left">
+<div class="fase-num">05</div>
+<div>
+<div class="fase-titulo">Estratégia &amp; Ajuste</div>
+<div class="fase-periodo">Etapa 5</div>
+</div>
+</div>
+<div class="fase-body">
+
+
+
+
+
+
+<div class="fase-item">Análise de resultados e performance do processo</div><div class="fase-item">Ajuste de posicionamento com dados reais</div><div class="fase-item">Participação em reuniões e negociações estratégicas</div><div class="fase-item">Materiais institucionais — apresentações, kits, propostas</div><div class="fase-item">Refinamento de linguagem e copywriting de marca</div><div class="fase-item">Copywriting para listas de transmissão WhatsApp</div></div>
+</div>
+
+<div class="fase">
+<div class="fase-left">
+<div class="fase-num">06</div>
+<div>
+<div class="fase-titulo">Consolidação</div>
+<div class="fase-periodo">Etapa 6</div>
+</div>
+</div>
+<div class="fase-body">
+
+
+
+
+
+
+<div class="fase-item">Conteúdo completo das duas marcas — fotos, vídeos, posts</div><div class="fase-item">Cobertura de eventos presenciais</div><div class="fase-item">Manutenção e evolução dos dois sites</div><div class="fase-item">Todos os materiais de comunicação e WhatsApp</div><div class="fase-item">Consultoria estratégica e presença em reuniões</div><div class="fase-item">Relatório final + planejamento de acompanhamento</div></div>
+</div>
+
+
+<!-- Banner acompanhamento -->
+<div style="margin-top:1px;padding:2rem 3rem;border:1px solid rgba(196,96,122,0.18);background:rgba(196,96,122,0.04);box-shadow:0 0 40px rgba(196,96,122,0.04);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+<div>
+<div style="font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,160,176,0.5);margin-bottom:0.5rem;">A partir do Mês 7</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--white);">Acompanhamento contínuo</div>
+<div style="font-size:0.82rem;color:#3A2A1E;margin-top:0.3rem;line-height:1.5;">As duas marcas seguindo com presença contínua — online, eventos e criação.</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════
+ INVESTIMENTO
+══════════════════════════════════════ -->
+<section class="section inv-section">
+<div class="section-header">
+<span class="section-num" style="color:var(--muted);">04</span>
+<h2 class="section-title" style="color:var(--white);">Seis meses.<br/><span class="it">Um investimento só.</span></h2>
+</div>
+<div class="inv-grid">
+<div>
+<p class="inv-p">
+ Não é pacote de horas avulsas. É uma <strong>dedicação de seis meses para as duas marcas juntas</strong> — criação e acompanhamento ao mesmo tempo, presencial e online, em cada frente que precisar.
+ </p>
+<p class="inv-p">
+<strong>O que precisar aparecer, aparece. O que precisar ser resolvido, é resolvido.</strong> Para as duas marcas — sem esperar proposta, sem esperar orçamento avulso, sem separar o que é de uma e o que é de outra.
+ </p>
+<p class="inv-p">
+ Depois dos seis meses, as duas marcas já estão de pé e rodando. Aí a gente define juntas o que faz sentido continuar — com muito mais leveza.
+ </p>
+<div style="display:flex;flex-direction:column;gap:2px;margin-top:2.5rem;">
+<div style="padding:2rem 2.5rem;border:1px solid rgba(196,96,122,0.22);background:rgba(196,96,122,0.05);box-shadow:0 0 40px rgba(196,96,122,0.06),inset 0 0 30px rgba(196,96,122,0.04);">
+<div style="font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;">Duas marcas · etapa 1 → etapa 6</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--rose);letter-spacing:-0.03em;line-height:1;margin-bottom:0.3rem;text-shadow:0 0 30px rgba(232,160,176,0.6),0 0 60px rgba(196,96,122,0.25);">6× de R$ 8.000</div>
+<div style="font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;color:var(--muted);">Criação + acompanhamento · presencial e online </div>
+</div>
+<div style="padding:2rem 2.5rem;border:1px solid rgba(168,120,64,0.2);background:rgba(168,120,64,0.04);box-shadow:0 0 40px rgba(168,120,64,0.04),inset 0 0 30px rgba(212,169,106,0.02);">
+<div style="font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;">Acompanhamento · a partir de dezembro</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--gold);letter-spacing:-0.03em;line-height:1;margin-bottom:0.3rem;text-shadow:0 0 30px rgba(212,169,106,0.6),0 0 60px rgba(212,169,106,0.3);">R$ 3.000 /mês</div>
+<div style="font-family:'Space Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;color:var(--muted);">Manutenção, conteúdo e presença contínua </div>
+</div>
+</div>
+<div class="inv-obs">
+ → Custos externos não inclusos: locações, impressão, tráfego pago<br/>
+ → Deslocamento dentro da Grande SP incluso no valor<br/>
+ → Eventos fora de SP: logística negociada caso a caso<br/>
+ → Após novembro: a gente decide juntas o que vem a seguir
+ </div>
+</div>
+<div>
+<div style="margin-bottom:0.8rem;"><span class="label">Etapas 1 → 6</span></div>
+<div class="inv-timeline">
+<div class="timeline-row">
+<div class="tl-mes"><span>Et.1</span></div>
+<div class="tl-body"><div class="tl-titulo">Fundação + Fotos</div><div class="tl-desc">ID Visual · Fotos · Manual · Templates</div></div>
+</div>
+<div class="timeline-row">
+<div class="tl-mes"><span>Et.2</span></div>
+<div class="tl-body"><div class="tl-titulo">Site &amp; Digital</div><div class="tl-desc">Site completo · Landing pages · SEO</div></div>
+</div>
+<div class="timeline-row">
+<div class="tl-mes"><span>Et.3</span></div>
+<div class="tl-body"><div class="tl-titulo">Conteúdo &amp; Redes</div><div class="tl-desc">Fotos · Reels · Posts · Publicação</div></div>
+</div>
+<div class="timeline-row">
+<div class="tl-mes"><span>Et.4</span></div>
+<div class="tl-body"><div class="tl-titulo">Eventos &amp; Cobertura</div><div class="tl-desc">Presença física · Foto · Vídeo · WhatsApp</div></div>
+</div>
+<div class="timeline-row">
+<div class="tl-mes"><span>Et.5</span></div>
+<div class="tl-body"><div class="tl-titulo">Estratégia &amp; Ajuste</div><div class="tl-desc">Análise · Reuniões · Refinamento</div></div>
+</div>
+<div class="timeline-row">
+<div class="tl-mes"><span>Et.6</span></div>
+<div class="tl-body"><div class="tl-titulo">Consolidação</div><div class="tl-desc">Full stack · Relatório · Proposta de continuidade</div></div>
+</div>
+<div class="timeline-row" style="border-top:1px solid rgba(196,96,122,0.18);">
+<div class="tl-mes" style="background:rgba(196,96,122,0.05);"><span style="color:rgba(232,160,176,0.5);">Dez+</span></div>
+<div class="tl-body" style="background:rgba(196,96,122,0.05);"><div class="tl-titulo" style="color:var(--rose);">Acompanhamento contínuo</div><div class="tl-desc">Escopo e valor definidos juntas</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════
+ TERMOS
+══════════════════════════════════════ -->
+<section class="section">
+<div class="section-glow-r"></div>
+<div class="section-header">
+<span class="section-num">05</span>
+<h2 class="section-title">Combinados<br/><span class="it">entre a gente.</span></h2>
+</div>
+<div class="termos-grid">
+<div class="termo">
+<div class="termo-t">Início</div>
+<div class="termo-b">Começamos em junho com as fotos e a identidade visual das duas marcas — criação e acompanhamento rodam juntos desde o primeiro dia, presencial e online.</div>
+</div>
+<div class="termo">
+<div class="termo-t">Depois dos 6 meses</div>
+<div class="termo-b">A gente senta, olha o que foi construído, e decide juntas o que faz sentido continuar. Sem pressão, sem fórmula.</div>
+</div>
+<div class="termo">
+<div class="termo-t">Direitos</div>
+<div class="termo-b">Todo conteúdo produzido <strong>pertence à Patty Magalhães</strong>. Uso no portfólio da Carolina: somente com autorização prévia, caso a caso.</div>
+</div>
+<div class="termo">
+<div class="termo-t">Aprovação</div>
+<div class="termo-b">Nada é publicado sem aprovação. <strong>Até 2 rodadas de revisão</strong> por entrega incluídas. Processo claro e sem ruído.</div>
+</div>
+<div class="termo">
+<div class="termo-t">Custos externos</div>
+<div class="termo-b">Locações, impressão e tráfego pago ficam <strong>fora do mensal</strong> — orçados separadamente e aprovados antes de acontecer.</div>
+</div>
+<div class="termo">
+<div class="termo-t">Comunicação</div>
+<div class="termo-b">Canal direto por <strong>WhatsApp</strong>. Presencial, online e WhatsApp.</div>
+</div>
+<div class="termo">
+<div class="termo-t">Pagamento</div>
+<div class="termo-b">Pix ou transferência até o dia 5.</div>
+</div>
+<div class="termo">
+<div class="termo-t">Comunicação</div>
+<div class="termo-b">Presencial, online e WhatsApp.</div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════
+ CLOSING
+══════════════════════════════════════ -->
+<section class="section closing">
+<div class="section-glow-r" style="top:50%;left:20%;transform:translateY(-50%);width:800px;height:500px;"></div>
+<div class="closing-grid">
+<div>
+<div style="margin-bottom:2rem;"><span class="label">06 · Próximo passo</span></div>
+<h2 class="closing-h">
+ A marca<br/>
+ que você<br/>
+<span class="it">merece existir.</span>
+</h2>
+<p class="closing-p">
+ Se fizer sentido, marcamos uma conversa para alinhar os detalhes de junho e começar. Tudo que está aqui foi pensado para que as suas marcas apareçam com a mesma profundidade que elas entregam.
+ </p>
+</div>
+<div>
+<div style="margin-bottom:1rem;"><span class="label">Fale diretamente</span></div>
+<div class="closing-contacts">
+<a class="contact-row" href="https://wa.me/5511990107367">
+<div><div class="contact-lbl">WhatsApp</div><div class="contact-val">(11) 99010-7367</div></div>
+<div class="contact-arrow">↗</div>
+</a>
+<div class="contact-row" style="cursor:default;">
+<div><div class="contact-lbl">Marcas criadas</div><div class="contact-val">Patty Magalhães · TRICIA</div></div>
+<div class="contact-arrow" style="color:var(--border);">◎</div>
+</div>
+</div>
+</div>
+</div>
+<div class="closing-footer">
+<span>Carolina Akimy</span>
+<span>Proposta · Patty Magalhães · Et.1 2026</span>
+<span>Confidencial</span>
+</div>
+</section>
+</body>
+</html>
